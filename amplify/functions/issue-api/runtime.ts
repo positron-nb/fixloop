@@ -24,8 +24,13 @@ export function getService(): Promise<IssueService> {
     const { resourceConfig, libraryOptions } = await getAmplifyDataClientConfig(env);
     Amplify.configure(resourceConfig, libraryOptions);
     const client = generateClient<Schema>();
-    const bucket = process.env.fixloopEvidence_BUCKET_NAME;
-    const userPoolId = process.env.amplifyAuth_USERPOOL_ID;
+    // Amplify injects resource names in UPPER_SNAKE_CASE (verified in the synthesized template).
+    const bucket = process.env.FIXLOOP_EVIDENCE_BUCKET_NAME;
+    const userPoolId = process.env.AMPLIFY_AUTH_USERPOOL_ID;
+    if (!bucket || !userPoolId) {
+      // Fail loudly in logs: these silently disable photo validation and the staff directory.
+      log.error('missing environment configuration', { hasBucket: !!bucket, hasUserPool: !!userPoolId });
+    }
     return new IssueService({
       repo: new AppSyncRepo(client),
       photos: bucket ? new S3PhotoInspector(bucket) : undefined,
