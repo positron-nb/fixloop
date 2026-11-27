@@ -103,8 +103,8 @@ export function TrendChart({ data, labels }: { data: { day: string; reported: nu
             </g>
           ))}
           {data.map((d, k) =>
-            k % Math.ceil(data.length / 7) === 0 || k === data.length - 1 ? (
-              <text key={d.day} x={x(k)} y={H - 6} textAnchor="middle" fontSize="10" fill="var(--muted)">{fmtDay(d.day)}</text>
+            (k % Math.ceil(data.length / 7) === 0 && k < data.length - 2) || k === data.length - 1 ? (
+              <text key={d.day} x={x(k)} y={H - 6} textAnchor={k === data.length - 1 ? 'end' : k === 0 ? 'start' : 'middle'} fontSize="10" fill="var(--muted)">{fmtDay(d.day)}</text>
             ) : null,
           )}
           <path d={path('reported')} fill="none" stroke="var(--series-1)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />

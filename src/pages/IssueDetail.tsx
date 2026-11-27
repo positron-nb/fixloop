@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlarmClock,
@@ -317,13 +317,15 @@ function ActionSheets({
   const [rating, setRating] = useState(0);
   const [dept, setDept] = useState('');
   const [uploading, setUploading] = useState(false);
-  const close = () => {
-    setSheet(null);
+  const close = () => setSheet(null);
+  // Every sheet opens with an empty form: state must not leak from one action to the next
+  // (e.g. a repair photo key reappearing in the reporter's "still broken" form).
+  useEffect(() => {
     setNote('');
     setPhotos([]);
     setRating(0);
     setDept('');
-  };
+  }, [sheet]);
 
   return (
     <>
