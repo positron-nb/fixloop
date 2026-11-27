@@ -60,7 +60,8 @@ export const handler = async (event: AppSyncResolverEvent<Args>) => {
     const svc = await getService();
     const result = await route(svc, field, actor, event.arguments ?? {});
     log.info('operation ok', { field, ms: Date.now() - started });
-    return JSON.stringify(result);
+    // Return the object itself: AppSync serialises AWSJSON results (stringifying here double-encodes).
+    return result;
   } catch (e) {
     if (isDomainError(e)) {
       log.warn('operation rejected', { field, code: e.code, message: e.message, ms: Date.now() - started });

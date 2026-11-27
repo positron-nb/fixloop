@@ -36,7 +36,12 @@ function unwrap<T>(res: Res<T>): T {
   return res.data as T;
 }
 
-const json = <T>(v: unknown): T => parseJson<T>(v, {} as T);
+/** AWSJSON may arrive as an object or as (possibly nested) JSON strings: unwrap until it is an object. */
+function json<T>(v: unknown): T {
+  let cur: unknown = v;
+  for (let i = 0; i < 3 && typeof cur === 'string'; i++) cur = parseJson<unknown>(cur, {});
+  return (cur ?? {}) as T;
+}
 
 async function call<T>(fn: () => Promise<Res<T>>): Promise<T> {
   try {

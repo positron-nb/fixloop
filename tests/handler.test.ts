@@ -35,7 +35,8 @@ describe('issue-api handler', () => {
 
   it('returns a JSON payload for a successful report', async () => {
     const res = await handler(event('reportIssue', { assetId: 'H4-WC-01', issueType: 'NO_WATER', reporterSub: 'spoofed' }, studentIdentity));
-    const body = JSON.parse(res as string);
+    const body = res as { outcome: string; issue: { department: string } };
+    expect(typeof res).toBe('object'); // not a pre-stringified JSON string (AppSync would double-encode it)
     expect(body.outcome).toBe('CREATED');
     expect(body.issue.department).toBe('PLUMBING');
     const report = [...state.repo!.reports.values()][0];
@@ -44,7 +45,7 @@ describe('issue-api handler', () => {
 
   it('routes the Amplify Gen 2 event shape (fieldName at the top level, no info)', async () => {
     const amplifyEvent = { fieldName: 'reportIssue', typeName: 'Mutation', arguments: { assetId: 'H4-WC-01', issueType: 'NO_WATER' }, identity: studentIdentity } as never;
-    const body = JSON.parse((await handler(amplifyEvent)) as string);
+    const body = (await handler(amplifyEvent)) as { outcome: string };
     expect(body.outcome).toBe('CREATED');
   });
 
