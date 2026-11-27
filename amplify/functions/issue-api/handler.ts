@@ -43,8 +43,17 @@ export async function route(svc: IssueService, field: string, actor: Actor, args
   }
 }
 
+/**
+ * Amplify Gen 2 invokes custom-operation handlers with `fieldName` at the top level of the
+ * event; classic AppSync direct Lambda resolvers put it under `info`. Accept both.
+ */
+export function fieldNameOf(event: AppSyncResolverEvent<Args>): string {
+  const top = (event as unknown as { fieldName?: unknown }).fieldName;
+  return event.info?.fieldName ?? (typeof top === 'string' ? top : 'unknown');
+}
+
 export const handler = async (event: AppSyncResolverEvent<Args>) => {
-  const field = event.info?.fieldName ?? 'unknown';
+  const field = fieldNameOf(event);
   const started = Date.now();
   try {
     const actor = actorFromIdentity(event.identity);

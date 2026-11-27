@@ -42,6 +42,12 @@ describe('issue-api handler', () => {
     expect(report.reporterSub).toBe('stu-1'); // the spoofed argument is ignored
   });
 
+  it('routes the Amplify Gen 2 event shape (fieldName at the top level, no info)', async () => {
+    const amplifyEvent = { fieldName: 'reportIssue', typeName: 'Mutation', arguments: { assetId: 'H4-WC-01', issueType: 'NO_WATER' }, identity: studentIdentity } as never;
+    const body = JSON.parse((await handler(amplifyEvent)) as string);
+    expect(body.outcome).toBe('CREATED');
+  });
+
   it('encodes domain errors as "CODE: message" and hides internal errors', async () => {
     await expect(handler(event('reportIssue', { assetId: 'NOPE-1', issueType: 'NO_WATER' }, studentIdentity))).rejects.toThrow(/^NOT_FOUND: /);
     await expect(handler(event('demoData', { action: 'LOAD' }, studentIdentity))).rejects.toThrow(/^FORBIDDEN: /);
