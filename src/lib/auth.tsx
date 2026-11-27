@@ -20,16 +20,17 @@ export interface SessionUser {
 interface AuthCtx {
   user: SessionUser | null;
   loading: boolean;
-  refresh: () => Promise<void>;
+  refresh: (forceRefresh?: boolean) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
 const Ctx = createContext<AuthCtx | null>(null);
 
-async function loadUser(): Promise<SessionUser | null> {
+/** forceRefresh asks Cognito for new tokens, so group changes made by an admin apply without re-login. */
+async function loadUser(forceRefresh = false): Promise<SessionUser | null> {
   if (!isConfigured) return null;
   try {
-    const session = await fetchAuthSession();
+    const session = await fetchAuthSession({ forceRefresh });
     const access = session.tokens?.accessToken;
     if (!access) return null;
     const groups = ((access.payload['cognito:groups'] as string[] | undefined) ?? []).slice();
@@ -59,8 +60,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const refresh = useCallback(async () => {
-    setUser(await loadUser());
+  const refresh = useCallback(async (forceRefresh = false) => {
+    setUser(await loadUser(forceRefresh));
     setLoading(false);
   }, []);
 

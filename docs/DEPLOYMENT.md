@@ -47,10 +47,12 @@ Sign in at `/signin`, then go to **Admin → Data → Load demo data** (optional
 1. Push the repo to GitHub (public repo, per the competition's recommendation).
 2. AWS console (region **ap-south-1**) → **AWS Amplify → Create new app → GitHub** → authorise Amplify → choose the repo and the `main` branch [S7].
 3. Amplify detects `amplify.yml`: `npm ci` → `npm test` → `ampx pipeline-deploy` (backend) → `npm run build` (frontend). Save and deploy (~8 minutes).
-4. **Rewrite for QR deep links:** App → Hosting → *Rewrites and redirects* → make sure this rule exists (new apps usually include it):
+4. **Rewrite for QR deep links:** App → Hosting → *Rewrites and redirects* → replace any default rule with this one (edit it as JSON under *Manage redirects*):
    | Source | Target | Type |
    |---|---|---|
-   | `/<*>` | `/index.html` | 404-200 (Rewrite) |
+   | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|jpeg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp\|webmanifest)$)([^.]+$)/>` | `/index.html` | 200 (Rewrite) |
+
+   Don't use the simple `/<*>` 404-200 rule: on Amplify it 301-redirects `/a/CODE` to `/a/CODE/` and then returns 404.
 5. Copy the app URL (`https://main.<id>.amplifyapp.com`). QR labels encode `<that URL>/a/<asset code>`, so **print labels from the production site**.
 6. Download `amplify_outputs.json` for the production branch (Deployments → *Deployed backend resources*), then create the production admin:
    ```bash

@@ -57,7 +57,8 @@ Amazon CloudWatch ── structured JSON logs, 30-day retention
 - CI/CD: `amplify.yml`: tests gate every deploy.
 - Verification: `scripts/smoke.mjs` checks the live site, SPA deep links, headers, and that the API rejects unauthenticated or forged requests.
 - Offline synth check: the CDK app synthesises with no circular dependencies, and generated IAM policies were reviewed for least privilege.
-- **Live URL:** *to be filled in after deployment.* See `DEPLOYMENT.md`.
+- **Live URL:** https://main.d2o6w8098ch9i6.amplifyapp.com (Amplify Hosting, ap-south-1). Production smoke test 7/7 on 27 Nov 2026.
+- **SPA rewrite:** `</^[^.]+$|\.(?!(css|gif|ico|jpg|jpeg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|webmanifest)$)([^.]+$)/>` → `/index.html` (200). The simpler `/<*>` 404-200 rule caused a 301 trailing-slash redirect followed by a 404 on QR links.
 
 ## Cost considerations
 Fully serverless, with nothing running 24×7. A one-hostel pilot (300 users, 500 reports/month) is estimated at **≈ $0–1/month**, inside free allowances and Free-tier credits; 10× scale stays under about $5/month (estimates; see `AWS_COST_AND_SECURITY.md`). Monitoring: an AWS Budgets alert at $5/month. Cleanup steps are documented.
@@ -68,4 +69,4 @@ Fully serverless, with nothing running 24×7. A one-hostel pilot (300 users, 500
 3. Wrote the domain rules first, as pure TypeScript (priority, state machine, dedupe, analytics), with **64 unit and service tests**, including mutation checks that confirm the tests fail when a rule is removed.
 4. Built the Amplify backend and verified it by offline CDK synthesis (and fixed a nested-stack circular dependency the synth exposed).
 5. Built the student, staff and admin experiences in React with Hindi/English throughout.
-6. Deployed to AWS and smoke-tested *(status in README).*
+6. Deployed to AWS via Amplify Hosting. Fixed two deploy issues: npm ci lockfile rejection, and a QR deep-link rewrite. Production smoke test passes 7/7.

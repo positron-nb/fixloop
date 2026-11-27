@@ -7,7 +7,7 @@ Built for **Techfest IIT Bombay 2026-27 · Campus to Cloud Hackathon sponsored b
 
 | | |
 |---|---|
-| **Live prototype** | *Pending deployment.* See [Deployment status](#deployment-status) |
+| **Live prototype** | **https://main.d2o6w8098ch9i6.amplifyapp.com** (AWS Amplify Hosting, ap-south-1) |
 | **Idea brief** | [docs/IDEA_BRIEF.md](docs/IDEA_BRIEF.md) |
 | **AWS build summary** | [docs/AWS_BUILD_SUMMARY.md](docs/AWS_BUILD_SUMMARY.md) |
 | **Demo script** | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
@@ -100,8 +100,8 @@ Amplify Hosting connected to this repo runs [`amplify.yml`](amplify.yml): `npm c
 |---|---|
 | Backend definition | ✅ Typechecks; **offline CDK synthesis succeeds** (no circular dependencies; IAM reviewed) |
 | Frontend | ✅ Typechecks; production build succeeds |
-| AWS deployment | ⏳ Not yet deployed: waiting for AWS credentials on the dev machine |
-| Live URL | — (will be added here only after it is verified) |
+| AWS deployment | ✅ Deployed via Amplify Hosting (Git-connected, tests gate every build), ap-south-1, 27 Nov 2026 |
+| Live URL | ✅ https://main.d2o6w8098ch9i6.amplifyapp.com: production smoke test **7/7** (HTTPS, QR deep links, PWA, HSTS, API rejects unauthenticated and forged requests) |
 
 ## Testing
 ```bash
