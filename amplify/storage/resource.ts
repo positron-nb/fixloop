@@ -19,7 +19,8 @@ export const storage = defineStorage({
       allow.resource(issueApi).to(['read']),
     ],
     'repairs/*': [
-      allow.groups(['STAFF']).to(['read', 'write']),
+      // ADMIN too: an admin who is also staff gets the ADMIN role (higher group precedence).
+      allow.groups(['STAFF', 'ADMIN']).to(['read', 'write']),
       allow.authenticated.to(['read']),
       allow.resource(issueApi).to(['read']),
     ],
