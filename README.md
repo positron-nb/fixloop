@@ -107,7 +107,7 @@ Amplify Hosting connected to this repo runs [`amplify.yml`](amplify.yml): `npm c
 
 ## Testing
 ```bash
-npm test            # 64 tests
+npm test            # 65 tests
 npm run typecheck   # app + backend TypeScript
 npm run build       # production bundle
 SMOKE_URL=https://<live-url> node scripts/smoke.mjs   # after deployment

@@ -66,7 +66,7 @@ Fully serverless, with nothing running 24×7. A one-hostel pilot (300 users, 500
 ## Build process (how we developed it)
 1. Researched the competition rules, Indian civic platforms and three open-source campus complaint systems (`COMPETITOR_ANALYSIS.md`).
 2. Picked FixLoop with a weighted decision matrix against three alternatives (`IDEA_SELECTION.md`).
-3. Wrote the domain rules first, as pure TypeScript (priority, state machine, dedupe, analytics), with **64 unit and service tests**, including mutation checks that confirm the tests fail when a rule is removed.
+3. Wrote the domain rules first, as pure TypeScript (priority, state machine, dedupe, analytics), with **65 unit and service tests**, including mutation checks that confirm the tests fail when a rule is removed.
 4. Built the Amplify backend and verified it by offline CDK synthesis (and fixed a nested-stack circular dependency the synth exposed).
 5. Built the student, staff and admin experiences in React with Hindi/English throughout.
-6. Deployed to AWS via Amplify Hosting. Fixed two deploy issues: npm ci lockfile rejection, and a QR deep-link rewrite. Production smoke test passes 7/7.
+6. Deployed to AWS via Amplify Hosting and tested the full loop live on production (28 Nov 2026). Live testing found six issues that unit tests could not catch, and all are fixed: Gen 2 sends the Lambda field name at the event's top level; AWSJSON results were double-encoded; S3 rules did not reach Cognito group roles; Lambda environment variable names (photo validation and staff directory were silently off); npm ci lockfile rejection; and the QR deep-link rewrite. Production smoke test passes 7/7.
