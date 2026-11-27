@@ -102,6 +102,8 @@ Amplify Hosting connected to this repo runs [`amplify.yml`](amplify.yml): `npm c
 | Frontend | ✅ Typechecks; production build succeeds |
 | AWS deployment | ✅ Deployed via Amplify Hosting (Git-connected, tests gate every build), ap-south-1, 27 Nov 2026 |
 | Live URL | ✅ https://main.d2o6w8098ch9i6.amplifyapp.com: production smoke test **7/7** (HTTPS, QR deep links, PWA, HSTS, API rejects unauthenticated and forged requests) |
+| Live end-to-end (28 Nov 2026) | ✅ On production, with a DEMO asset: QR deep link → duplicate confirmation merged (no new ticket) → new report with photo (private S3) → staff queue updated live → accept → start → resolve with remarks + repair photo → reporter verified ★★★★★ → "Fixed · verified"; admin dashboard, role refresh and staff directory checked |
+| Bugs found by live testing (all fixed, regression-tested where unit-testable) | Lambda read `info.fieldName` (Gen 2 sends top-level `fieldName`); AWSJSON double-encoded; S3 rules didn't reach Cognito *group* roles; env vars are UPPER_SNAKE (photo validation and staff directory were silently off); npm ci lockfile rejection; SPA rewrite rule |
 
 ## Testing
 ```bash
